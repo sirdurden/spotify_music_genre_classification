@@ -1,5 +1,3 @@
-Save this as **`README.md`** in the root of your `spotify_music_genre_classification/` folder (right next to `.gitignore` and `requirements.txt`):
-
 ```markdown
 # Spotify Music Genre Classification
 
