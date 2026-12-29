@@ -26,14 +26,14 @@ def drop_empty_rows(df: pd.DataFrame) -> pd.DataFrame:
 # --- Column-by-Column Cleaning ---
 
 def drop_identifier_columns(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Drop non-predictive identifier/text columns:
-    - instance_id: unique row ID
-    - track_name: high-cardinality song title
-    - obtained_date: data collection date
-    """
-    cols_to_drop = [c for c in ["instance_id", "track_name", "obtained_date"] if c in df.columns]
-    return df.drop(columns=cols_to_drop)
+    """Drop non-predictive identifier and high-cardinality text columns."""
+    cols_to_drop = [
+        c for c in ["instance_id", "track_name", "obtained_date"]
+        if c in df.columns
+    ]
+    df = df.drop(columns=cols_to_drop)
+    print(f"Dropped columns: {cols_to_drop}. New shape: {df.shape}")
+    return df
 
 
 def clean_artist_name(df: pd.DataFrame) -> pd.DataFrame:
